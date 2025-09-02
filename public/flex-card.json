@@ -1,0 +1,153 @@
+{
+  "type": "bubble",
+  "size": "kilo",
+  "body": {
+    "type": "box",
+    "layout": "vertical",
+    "contents": [
+      {
+        "type": "box",
+        "layout": "horizontal",
+        "contents": [
+          {
+            "type": "image",
+            "url": "https://via.placeholder.com/80x80/667eea/ffffff?text=S",
+            "size": "80px",
+            "aspectMode": "cover",
+            "aspectRatio": "1:1"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+              {
+                "type": "text",
+                "text": "Steven",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#333333"
+              },
+              {
+                "type": "text",
+                "text": "Full Stack Developer",
+                "size": "sm",
+                "color": "#667eea",
+                "margin": "4px 0 0 0"
+              }
+            ],
+            "margin": "0 0 0 16px"
+          }
+        ],
+        "margin": "0 0 16px 0"
+      },
+      {
+        "type": "text",
+        "text": "專業的全端開發者，專精於現代網頁技術與雲端服務整合。熱衷於創造優質的使用者體驗與高效的技術解決方案。",
+        "size": "sm",
+        "color": "#666666",
+        "wrap": true,
+        "margin": "0 0 16px 0"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "📧",
+                "size": "sm"
+              },
+              {
+                "type": "text",
+                "text": "steven@example.com",
+                "size": "sm",
+                "color": "#555555",
+                "margin": "0 0 0 8px"
+              }
+            ],
+            "margin": "0 0 8px 0"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "📱",
+                "size": "sm"
+              },
+              {
+                "type": "text",
+                "text": "+886 912-345-678",
+                "size": "sm",
+                "color": "#555555",
+                "margin": "0 0 0 8px"
+              }
+            ],
+            "margin": "0 0 8px 0"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "🌐",
+                "size": "sm"
+              },
+              {
+                "type": "text",
+                "text": "steven.dev",
+                "size": "sm",
+                "color": "#555555",
+                "margin": "0 0 0 8px"
+              }
+            ]
+          }
+        ],
+        "backgroundColor": "#f8f9fa",
+        "padding": "16px",
+        "borderRadius": "8px",
+        "margin": "0 0 16px 0"
+      }
+    ],
+    "padding": "20px"
+  },
+  "footer": {
+    "type": "box",
+    "layout": "horizontal",
+    "contents": [
+      {
+        "type": "button",
+        "action": {
+          "type": "postback",
+          "label": "分享名片",
+          "data": "share_profile"
+        },
+        "style": "primary",
+        "color": "#667eea",
+        "height": "sm"
+      },
+      {
+        "type": "button",
+        "action": {
+          "type": "postback",
+          "label": "加入聯絡人",
+          "data": "add_contact"
+        },
+        "style": "secondary",
+        "height": "sm"
+      }
+    ],
+    "padding": "20px"
+  },
+  "styles": {
+    "footer": {
+      "separator": true
+    }
+  }
+}

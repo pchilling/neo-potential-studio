@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Potential Studio｜創意科技工作室</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/three@0.157.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.157.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://unpkg.com/three@0.157.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div id="loader" class="loader-overlay" aria-hidden="false" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loader-text">載入中…</div>
+  </div>
+  <noscript>
+    <style>.loader-overlay{display:none !important;}</style>
+  </noscript>
+</div>
+<section class="hero">
+  <div class="hero-top">
+    <div class="figure">
+      <div id="three-container" style="aspect-ratio:16/9; width: 100%; height: 300px;">
+        <canvas id="three-canvas"></canvas>
+      </div>
+    </div>
+    <div class="content">
+      <h1>Neo Potential Studio</h1>
+      <div class="subtitle">創意科技工作室</div>
+      <div class="roles-list">
+        <div class="role-line">整合型品牌策略工作室</div>
+        <div class="role-line">行銷 × 設計 × 科技</div>
+      </div>
+      <div class="contact-icons">
+        <a href="tel:+your_phone_number" class="contact-icon-link">
+          <svg class="contact-icon-simple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.62-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.88.37 1.73.72 2.52a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.56-1.22a2 2 0 0 1 2.11-.45 11.4 11.4 0 0 1 2.52.72A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+        <a href="mailto:your_email@example.com" class="contact-icon-link">
+          <svg class="contact-icon-simple" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.2l9 5.3 9-5.3V7H3zm18 10V9.3l-8.4 5a2 2 0 0 1-2 0L2 9.3V17h19z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="actions actions-row">
+      <a href="https://line.me/ti/p/kEtYex8xm5" class="btn btn-line">
+        <span class="icon" aria-hidden="true">
+          <svg class="w5 h5" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12.017.572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+          </svg>
+        </span>
+        LINE 聯絡
+      </a>
+      <a href="#" id="wechatBtn" class="btn btn-wechat">
+        <span class="icon" aria-hidden="true">
+          <svg class="w5 h5" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18 0 .659-.52 1.188-1.162 1.188-.642 0-1.162-.529-1.162-1.188 0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18 0 .659-.52 1.188-1.162 1.188-.642 0-1.162-.529-1.162-1.188 0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045c.134 0 .24-.111.24-.248 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.062-6.114zM14.388 16.25c-.48 0-.87-.390-.87-.87 0-.481.39-.87.87-.87s.87.389.87.87c0 .48-.39.87-.87.87zm4.581 0c-.48 0-.87-.390-.87-.87 0-.481.39-.87.87-.87s.87.389.87.87c0 .48-.39.87-.87.87z"/>
+          </svg>
+        </span>
+        微信聯絡
+      </a>
+    </div>
+  <!-- Scroll indicator to guide down -->
+  <div class="scroll-indicator">
+    <a href="#mission" aria-label="Scroll to next section">
+      <div class="scroll-box">
+        <div class="scroll-dot"></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- WeChat Modal -->
+<div id="wechatModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close="true"></div>
+  <div class="modal-content" role="document">
+    <button class="modal-close" aria-label="關閉" data-close="true">×</button>
+    <h3 class="modal-title">加我微信</h3>
+    <div class="wechat-id">
+      <span class="wechat-id-label">微信號</span>
+      <span class="wechat-id-value" id="wechatIdText">s0915143168</span>
+      <button class="copy-btn" id="copyWechatIdBtn" type="button">複製</button>
+    </div>
+    <div class="wechat-qr">
+      <p class="wechat-qr-tip">掃碼加微信好友：</p>
+      <img src="/assets/wechat.jpg" alt="微信加好友 QR Code" width="220" height="220" loading="lazy">
+    </div>
+  </div>
+  
+</div>
+
+<section id="mission" class="mission">
+  <div class="mission-container">
+    <div class="mission-header">
+      <h2 class="mission-title">使命與願景</h2>
+    </div>
+    <div class="mission-content">
+      <p>結合<strong>行銷策略</strong>、<strong>創意設計</strong>與<strong>科技工具</strong></p>
+      <p>建立可規模化的整合型品牌解決方案</p>
+      <p>從精實化工作室成長為國際型創意科技公司</p>
+      <p>開發自有數位產品與平台，創造持續價值</p>
+    </div>
+  </div>
+</section>
+
+<section class="brands">
+  <div class="brands-container">
+    <h2 class="section-title">相關企業品牌</h2>
+    <div class="brands-grid">
+      <div class="brand-item">
+        <a href="https://www.doterra.com/TW/zh_TW/about-our-story" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/doterra.png" alt="dōTERRA" class="brand-logo">
+        </a>
+      </div>
+      <div class="brand-item">
+        <img src="/assets/power3in1.png" alt="山合一生化科技 Power3in1" class="brand-logo">
+      </div>
+      <div class="brand-item">
+        <a href="https://gccsemi.com/" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/GCCS.png" alt="GCCS" class="brand-logo">
+        </a>
+      </div>
+      <div class="brand-item">
+        <a href="https://www.gustech.com/" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/gus-tech.png" alt="格斯科技 GUS TECHNOLOGY" class="brand-logo">
+        </a>
+      </div>
+      <div class="brand-item">
+        <img src="/assets/TawianPower.png" alt="Taiwan Power" class="brand-logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="contact">
+  <div class="brands-container">
+    <h2 class="section-title">聯絡方式</h2>
+    <div class="brands-grid">
+      <a class="brand-item contact-item" href="tel:+your_phone_number" aria-label="撥打電話">
+        <div class="contact-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.62-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.88.37 1.73.72 2.52a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.56-1.22a2 2 0 0 1 2.11-.45 11.4 11.4 0 0 1 2.52.72A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </div>
+        <div class="contact-content">
+          <div class="contact-label">電話</div>
+          <div class="contact-value">0915-143-168</div>
+        </div>
+      </a>
+      <a class="brand-item contact-item" href="mailto:s0915143168@gmail.com" aria-label="寄送電子郵件">
+        <div class="contact-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.2l9 5.3 9-5.3V7H3zm18 10V9.3l-8.4 5a2 2 0 0 1-2 0L2 9.3V17h19z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="contact-content">
+          <div class="contact-label">信箱</div>
+          <div class="contact-value">s0915143168@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LIFF SDK 暫時註解，用於測試 -->
+<!-- 
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+(async function(){
+try{
+  const res = await fetch('/api/config');
+  const data = await res.json();
+  if(!data.liffId){ return; }
+  await liff.init({ liffId: data.liffId });
+}catch(e){ console.error('LIFF 初始化失敗:', e); }
+})();
+</script>
+-->
+<script>
+(function(){
+  const modal = document.getElementById('wechatModal');
+  const openBtn = document.getElementById('wechatBtn');
+  const copyBtn = document.getElementById('copyWechatIdBtn');
+  const idTextEl = document.getElementById('wechatIdText');
+  const wechatId = idTextEl ? idTextEl.textContent.trim() : 's0915143168';
+
+  function openModal(){
+    if(!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    if(!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  openBtn && openBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    openModal();
+  });
+
+  modal && modal.addEventListener('click', function(e){
+    const target = e.target;
+    if(target && target.getAttribute && target.hasAttribute('data-close')){
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(); }
+  });
+
+  copyBtn && copyBtn.addEventListener('click', async function(){
+    try{
+      await navigator.clipboard.writeText(wechatId);
+      copyBtn.textContent = '已複製';
+      setTimeout(() => { copyBtn.textContent = '複製'; }, 1500);
+    }catch(err){
+      alert('複製失敗，請長按選取手動複製');
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  const overlay = document.getElementById('loader');
+  if(!overlay){ return; }
+  const portrait = document.querySelector('.portrait');
+  let imageReady = false;
+  let fontsReady = false;
+  const start = Date.now();
+
+  function hideOverlay(){
+    if(!overlay || overlay.classList.contains('loader-hidden')) return;
+    overlay.classList.add('loader-hidden');
+    setTimeout(()=>{ if(overlay) overlay.style.display = 'none'; }, 400);
+  }
+
+  function check(){
+    const timeoutReached = (Date.now() - start) > 3000;
+    if((imageReady && fontsReady) || timeoutReached){ hideOverlay(); }
+  }
+
+  if(portrait){
+    if(portrait.complete){ imageReady = true; check(); }
+    else { portrait.addEventListener('load', ()=>{ imageReady = true; check(); }, { once:true }); }
+    portrait.addEventListener('error', ()=>{ imageReady = true; check(); }, { once:true });
+  } else {
+    imageReady = true; check();
+  }
+
+  try {
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(()=>{ fontsReady = true; check(); });
+    } else { fontsReady = true; check(); }
+  } catch(e){ fontsReady = true; check(); }
+
+  setTimeout(check, 3100);
+})();
+</script>
+
+<script>
+// Three.js Scene Setup
+(function() {
+  const container = document.getElementById('three-container');
+  const canvas = document.getElementById('three-canvas');
+  
+  if (!container || !canvas) return;
+  
+  // Scene setup
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf0f0f0);
+  
+  // Camera setup
+  const camera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+  camera.position.set(0, 1, 3);
+  
+  // Renderer setup
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setSize(container.offsetWidth, container.offsetHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambientLight);
+  
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+  directionalLight.position.set(5, 5, 5);
+  directionalLight.castShadow = true;
+  directionalLight.shadow.mapSize.width = 2048;
+  directionalLight.shadow.mapSize.height = 2048;
+  scene.add(directionalLight);
+  
+  // Controls
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.screenSpacePanning = false;
+  controls.minDistance = 1;
+  controls.maxDistance = 10;
+  controls.maxPolarAngle = Math.PI / 2;
+  
+  // Load Husky model (placeholder - you'll need to get the actual model file)
+  // For now, let's create a simple placeholder dog shape
+  const geometry = new THREE.BoxGeometry(1, 0.7, 1.5);
+  const material = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+  const husky = new THREE.Mesh(geometry, material);
+  husky.position.y = 0.35;
+  husky.castShadow = true;
+  husky.receiveShadow = true;
+  scene.add(husky);
+  
+  // Add simple ears
+  const earGeometry = new THREE.ConeGeometry(0.15, 0.3, 8);
+  const earMaterial = new THREE.MeshLambertMaterial({ color: 0x654321 });
+  
+  const leftEar = new THREE.Mesh(earGeometry, earMaterial);
+  leftEar.position.set(-0.3, 1, 0.3);
+  leftEar.rotation.z = -0.3;
+  scene.add(leftEar);
+  
+  const rightEar = new THREE.Mesh(earGeometry, earMaterial);
+  rightEar.position.set(0.3, 1, 0.3);
+  rightEar.rotation.z = 0.3;
+  scene.add(rightEar);
+  
+  // Add a ground plane
+  const planeGeometry = new THREE.PlaneGeometry(10, 10);
+  const planeMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+  plane.rotation.x = -Math.PI / 2;
+  plane.receiveShadow = true;
+  scene.add(plane);
+  
+  // Animation loop
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    
+    // Rotate the husky slowly
+    husky.rotation.y += 0.005;
+    
+    renderer.render(scene, camera);
+  }
+  
+  // Handle window resize
+  function onWindowResize() {
+    const width = container.offsetWidth;
+    const height = container.offsetHeight;
+    
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  }
+  
+  window.addEventListener('resize', onWindowResize);
+  
+  // Start animation
+  animate();
+})();
+</script>
+</body>
+</html>
